@@ -47,12 +47,6 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" id="btn-accent" class="btn chip-btn" aria-label="Switch accent palette">
-          Accent: Pink + Purple
-        </button>
-        <button type="button" id="btn-theme" class="btn chip-btn" aria-label="Switch color theme">
-          Theme: Auto
-        </button>
         <button type="button" id="btn-drawer" class="drawer-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle menu">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6" />
@@ -137,14 +131,6 @@
                 <p class="graphic-note">Place <code>profile.png</code> in repo root</p>
               </div>
             </div>
-
-            <div class="swatch-row" aria-label="Color palette swatches">
-              <span class="swatch-chip sw-seal">Seal Blue</span>
-              <span class="swatch-chip sw-navy">Navy Blue</span>
-              <span class="swatch-chip sw-pink">Crimson Pink</span>
-              <span class="swatch-chip sw-purple">Purple</span>
-            </div>
-
             <div class="profile-meta">
               <div>
                 <strong>Core Focus</strong>
@@ -867,8 +853,6 @@
     let activeIndustry = "all";
     let activeLabTab = "briefs";
     let activeBriefId = BRIEF_DATA[0].id;
-    let currentTheme = "auto";
-    let currentAccent = "pink-purple";
 
     function switchPageView(page, shouldScroll = true) {
       activePage = page === "case-studies" ? "case-studies" : "general";
@@ -1066,22 +1050,6 @@
       wireInteractiveMotion();
     }
 
-    function updateThemeUI() {
-      document.documentElement.setAttribute("data-theme", currentTheme);
-      const btn = document.getElementById("btn-theme");
-      const names = { auto: "Theme: Auto", dark: "Theme: Dark", light: "Theme: Light" };
-      if (btn) btn.textContent = names[currentTheme] || "Theme: Auto";
-    }
-
-    function updateAccentUI() {
-      document.documentElement.setAttribute("data-accent", currentAccent);
-      const btn = document.getElementById("btn-accent");
-      if (btn) {
-        btn.textContent =
-          currentAccent === "pink-purple" ? "Accent: Pink + Purple" : "Accent: Purple + Pink";
-      }
-    }
-
     function wireInteractiveMotion() {
       document.querySelectorAll("button, .btn").forEach((control) => {
         if (control.dataset.btnWired) return;
@@ -1133,23 +1101,6 @@
       updateThemeUI();
       updateAccentUI();
       wireInteractiveMotion();
-
-      const themeBtn = document.getElementById("btn-theme");
-      if (themeBtn) {
-        themeBtn.addEventListener("click", () => {
-          const cycle = ["auto", "dark", "light"];
-          currentTheme = cycle[(cycle.indexOf(currentTheme) + 1) % cycle.length];
-          updateThemeUI();
-        });
-      }
-
-      const accentBtn = document.getElementById("btn-accent");
-      if (accentBtn) {
-        accentBtn.addEventListener("click", () => {
-          currentAccent = currentAccent === "pink-purple" ? "purple-pink" : "pink-purple";
-          updateAccentUI();
-        });
-      }
 
       const drawerBtn = document.getElementById("btn-drawer");
       const mobileNav = document.getElementById("mobile-nav");
