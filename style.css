@@ -35,7 +35,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root[data-theme="auto"] {
+  :root {
     --bg-canvas: #071426;
     --bg-surface: #0b1f3a;
     --bg-surface-2: #112b4f;
